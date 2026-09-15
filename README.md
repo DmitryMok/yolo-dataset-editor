@@ -41,7 +41,7 @@ YoloLabel предназначен для ручной разметки изоб
 
 ```bash
 # Клонировать репозиторий
-git clone <repo-url>
+git clone https://github.com/DmitryMok/yolo-dataset-editor
 cd yololabel
 
 # Создать виртуальное окружение и установить зависимости
