@@ -573,8 +573,13 @@ class ImageViewer(QGraphicsView):
             event.accept()
             return
 
-        # Left button in draw mode: draw new bbox
+        # Left button in draw mode: draw new bbox only on empty canvas.
+        # Clicks on an existing item or its resize handle must reach the item,
+        # otherwise dragging a corner starts a new box instead of resizing.
         if self._draw_mode and event.button() == Qt.MouseButton.LeftButton:
+            if self._item_at(event.pos()) is not None:
+                super().mousePressEvent(event)
+                return
             pos = self.mapToScene(event.pos())
             if self._pixmap_item and self._pixmap_item.boundingRect().contains(pos):
                 self._drawing = True

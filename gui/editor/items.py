@@ -4,7 +4,7 @@ from PyQt6.QtCore import pyqtSignal, Qt, QRectF, QPointF
 from PyQt6.QtGui import QPen, QBrush, QColor, QPainter, QPolygonF
 
 HANDLE_SIZE = 9
-MIN_RECT = 8
+MIN_RECT = 2
 _LABEL_PX: int = 12          # label font height in screen pixels
 _LABEL_MARGIN = 80           # scene-coord headroom above items for label bounding rect
 _SIZE_MARGIN = 160           # bounding-rect headroom right/below for size label
